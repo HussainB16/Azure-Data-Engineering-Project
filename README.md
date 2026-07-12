@@ -26,7 +26,7 @@ The ingestion pipeline enforces strict data integrity by tracking states before 
 ### 2. Parallelized Databricks Execution Loop
 Once ingestion completes, an `Execute Pipeline` task calls the Databricks notebook compute loop.
 * **Resource Optimization:** The pipeline executes the `Gold_dimCustomer`, `Gold_dimProduct`, and `Gold_dimSalesRegion` processing scripts **in parallel**, dramatically slashing cluster runtime.
-* **Fact Table Integrity:** The `Gold_factSales` stage is blocked until all lookup dimensions successfully write their surrogate keys (`SK`s), completely preventing orphaned records.
+* **Fact Table Integrity:** The `Gold_factSales` stage is blocked until all lookup dimensions successfully write their surrogate keys (`SK`s).
 
 ## 💻 Tech Stack & Tooling
 * **Orchestration:** Azure Data Factory (ADF)

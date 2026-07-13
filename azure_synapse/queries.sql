@@ -6,7 +6,7 @@ USE SalesAnalyticsDataWarehouse;
 GO
 
 
-CREATE OR REPLACE VIEW v_FactSales AS
+CREATE OR ALTER VIEW v_FactSales AS
 SELECT 
     CAST(OrderID AS INT) AS OrderID,
     CAST(DateKey AS INT) AS DateKey,
@@ -18,13 +18,13 @@ SELECT
     CAST(TotalPrice AS DOUBLE PRECISION) AS TotalPrice,
     CAST(IngestedAt AS DATE) AS IngestedAt
 FROM OPENROWSET(
-    BULK 'abfss://gold@adlsalesdata.dfs.core.windows.net/FactSales/',
+    BULK {STORAGE_ACCOUNT_URL}/gold/FactSales/,
     FORMAT = 'DELTA'
 ) AS [fact];
 GO
 
 
-CREATE OR REPLACE VIEW v_DimCustomer AS
+CREATE OR ALTER VIEW v_DimCustomer AS
 SELECT 
     CAST(CustomerSK AS BIGINT) AS CustomerSK,
     CAST(CustomerID AS INT) AS CustomerID,
@@ -34,13 +34,13 @@ SELECT
     CAST(EndDate AS DATE) AS EndDate,
     CAST(IsCurrent AS BIT) AS IsCurrent
 FROM OPENROWSET(
-    BULK 'abfss://gold@adlsalesdata.dfs.core.windows.net/DimCustomer/',
+    BULK {STORAGE_ACCOUNT_URL}/gold/DimCustomer/,
     FORMAT = 'DELTA'
 ) AS [cust];
 GO
 
 
-CREATE OR REPLACE VIEW v_DimProduct AS
+CREATE OR ALTER VIEW v_DimProduct AS
 SELECT 
     CAST(ProductSK AS BIGINT) AS ProductSK,
     CAST(ProductID AS INT) AS ProductID,
@@ -48,25 +48,26 @@ SELECT
     CAST(UnitPrice AS DOUBLE PRECISION) AS UnitPrice,
     CAST(UpdatedAt AS DATE) AS UpdatedAt
 FROM OPENROWSET(
-    BULK 'abfss://gold@adlsalesdata.dfs.core.windows.net/DimProduct/',
+    BULK {
+    STORAGE_ACCOUNT_URL}/gold/DimProduct/,
     FORMAT = 'DELTA'
 ) AS [prod];
 GO
 
-CREATE OR REPLACE VIEW v_DimSalesRegion AS
+CREATE OR ALTER VIEW v_DimSalesRegion AS
 SELECT 
     CAST(RegionSK AS BIGINT) AS RegionSK,
     CAST(Country AS VARCHAR(255)) AS Country,
     CAST(SalesRegion AS VARCHAR(255)) AS SalesRegion,
     CAST(InsertedAt AS DATE) AS InsertedAt
 FROM OPENROWSET(
-    BULK 'abfss://gold@adlsalesdata.dfs.core.windows.net/DimSalesRegion/',
+    BULK {STORAGE_ACCOUNT_URL}/gold/DimSalesRegion/,
     FORMAT = 'DELTA'
 ) AS [region];
 GO
 
 
-CREATE OR REPLACE VIEW v_DimDate AS
+CREATE OR ALTER VIEW v_DimDate AS
 SELECT 
     CAST(DateKey AS INT) AS DateKey,
     CAST(OrderDate AS DATE) AS OrderDate,
@@ -79,7 +80,7 @@ SELECT
     CAST(DayName AS VARCHAR(50)) AS DayName,
     CAST(Quarter AS INT) AS Quarter
 FROM OPENROWSET(
-    BULK 'abfss://gold@adlsalesdata.dfs.core.windows.net/DimDate/',
+    BULK {STORAGE_ACCOUNT_URL}/gold/DimDate/,
     FORMAT = 'DELTA'
 ) AS [date];
 GO
